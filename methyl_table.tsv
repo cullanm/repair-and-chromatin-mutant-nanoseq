@@ -1,0 +1,11 @@
+run	group	subgroup	rep	paired	dedup_pcr	umi	aligner	atac
+# Adam's annotation data, these were only ones which weren't in Zefu's data
+SRR2922654	bewick	bisulfite	1	False	True	False	methylpy	False
+# met1 epiRIL 12
+SRR2922657	epiril	met1-12	1	False	True	False	methylpy	False
+# Stroud 2013 poliv and polv and ddm1
+SRR534177	stroud	Col-0	1	False	True	False	methylpy	False
+SRR534193	stroud	Col-0	2	False	True	False	methylpy	False
+SRR534215	stroud	ddm1	1	False	True	False	methylpy	False
+SRR534181	stroud	nrpd1	1	False	True	False	methylpy	False
+SRR534182	stroud	nrpe1	1	False	True	False	methylpy	False

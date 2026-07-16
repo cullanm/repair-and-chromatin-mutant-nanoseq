@@ -1,0 +1,5 @@
+name: bwa_mem
+channels:
+    - bioconda
+dependencies:
+    - bwa-mem2

@@ -1,0 +1,27 @@
+run	group	subgroup	rep	paired	dedup_pcr	umi	aligner	atac
+# Liu 2018 nrpe1 ChIP NOTE: they swapped the labels in the SRA so I swapped them back. SRR5681073 is labeled as the control in NCBI
+SRR5681073	liu	nrpe1	1	False	True	False	bowtie	False
+SRR5681074	liu	preimmune	1	False	True	False	bowtie	False
+# Yao 2025 sdg8 ChIP
+SRR27698331	yao	Col-0-H3K36me3	1	True	True	False	bowtie	False
+SRR27698333	yao	Col-0-H3K36me3	2	True	True	False	bowtie	False
+SRR27698330	yao	sdg8-H3K36me3	1	True	True	False	bowtie	False
+SRR27698329	yao	sdg8-H3K36me3	2	True	True	False	bowtie	False
+# Zefu's annotation data, fetched from NCBI
+SRR8742325	zefu	chip-h3k27me3	1	False	True	False	bowtie	False
+SRR8742326	zefu	chip-h3k36me3	1	False	True	False	bowtie	False
+SRR8742329	zefu	chip-h3k4me1	1	False	True	False	bowtie	False
+SRR8742330	zefu	chip-h2az	1	False	True	False	bowtie	False
+SRR8742331	zefu	chip-input	1	False	True	False	bowtie	False
+SRR8742423	zefu	atac	1	True	True	False	bowtie	True
+SRR8742424	zefu	atac	2	True	True	False	bowtie	True
+SRR8742425	zefu	atac-input	1	True	True	False	bowtie	True
+# Adam's annotation data, these were only ones which weren't in Zefu's data. The ones in both are the same libraries
+SRR3087128	bewick	chip-h3k9me2	1	False	True	False	bowtie	False
+# Osakabe 2021 ChIP of H2A variants. The H2A.W data was worse than Lorkovic's, and input rep2 was weird and maybe contaminated
+SRR13355262	osakabe	input	1	False	True	False	bowtie	False
+SRR13355104	osakabe	h2ax	1	False	True	False	bowtie	False
+SRR13355120	osakabe	h2ax	2	False	True	False	bowtie	False
+# Lorkovic 2017 H2AW ChIP
+SRR5298546	lorkovic	h2aw7	1	True	True	False	bowtie	False
+SRR5298544	lorkovic	input	1	True	True	False	bowtie	False

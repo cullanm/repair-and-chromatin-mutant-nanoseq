@@ -1,0 +1,8 @@
+run	group	subgroup	rep	paired	dedup_pcr	umi	aligner
+# RNA-seq of nrpe1
+SRR22881473	li-rna	wt	1	True	True	False	star
+SRR22881472	li-rna	wt	2	True	True	False	star
+SRR22881471	li-rna	wt	3	True	True	False	star
+SRR22881470	li-rna	nrpe1	1	True	True	False	star
+SRR22881469	li-rna	nrpe1	2	True	True	False	star
+SRR22881468	li-rna	nrpe1	3	True	True	False	star

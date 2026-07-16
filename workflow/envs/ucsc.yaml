@@ -1,0 +1,7 @@
+name: ucsc
+channels:
+    - bioconda
+    - conda-forge
+dependencies:
+    - ucsc-bedgraphtobigwig
+    - bedtools

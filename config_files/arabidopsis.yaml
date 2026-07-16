@@ -1,0 +1,40 @@
+# Note: all boolean variables must be a lowercase string, i.e. 'true' (include the apostrophes)
+
+sample_table: nanoseq_table.tsv  # name of file which contains sample info
+
+########################### Reference genome
+ref_fasta: https://www.arabidopsis.org/api/download-files/download?filePath=Genes/TAIR10_genome_release/TAIR10_chromosome_files/TAIR10_chr_all.fas.gz
+ref_chr_rename: # dictionary for renaming the contigs in the reference fasta. If a line in the reference fasta contains the key, it's replaced with '>value'
+  '>1': Chr1
+  '>2': Chr2
+  '>3': Chr3
+  '>4': Chr4
+  '>5': Chr5
+  '>chloroplast': ChrC
+  '>M': ChrM
+ref_fasta_compression_suffix: '.gz' # e.g. '.gz', '.zip', or '' if not compressed
+ref_annotation: https://www.arabidopsis.org/api/download-files/download?filePath=Genes/TAIR10_genome_release/TAIR10_gff3/TAIR10_GFF3_genes_transposons.gff
+ref_annotation_file_ext: 'gff'  # file extension of ref_annotation
+ref_annotation_compression_suffix: ''
+
+########################### Adapter trimming
+# adapters to pass fastp for trimming, leave as empty strings for auto-detection
+trim_adapter_1: ''
+trim_adapter_2: ''
+
+########################### Alignment
+bowtie_args: '--time -X 800'    # extra arguments added to bowtie command
+bwa_args: '-T 10'    # extra arguments added to bwa command, -T is min MAPQ
+star_args: '' # extra arguments added to STAR command
+methylpy_args: '--unmethylated-control "ChrC" --min-mapq 10 --merge-by-max-mapq True' # extra arguments added to methylpy command, can use --aligner_options to pass to bowtie calls
+# --min-mapq 10 --merge-by-max-mapq True
+optical_duplicate_dist: 2500 # passed to samtools markdup, recommend 100 for HiSeq and 2500 for NovaSeq
+
+########################### Duplex-seq
+# alter any filter cutoffs for filter_duplex_variants.py 
+# e.g. '--max_frag_len 800 --max_control_sup 2' may be better cutoffs if fragments are often larger than 300bp and amount of control sequencing is limited
+# see `python python_scripts/filter_duplex_variants.py --help` for default cutoffs
+# data/metadata/duplex_filters.svg may be of use in determining optimal filters
+duplex_filter_args: '' 
+num_swapped_samples: 4 # number of swapped samples to make when visualizing filters
+num_swapped_resamples: 1 # number of times to make a swapped fragment at each position, should roughly the number of fragments per start-end position in the genome (often >100 for restriction digested libraries)
