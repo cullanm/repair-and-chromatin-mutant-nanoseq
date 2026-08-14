@@ -22,14 +22,14 @@ source activate snakemake       # this needs to be a mamba environment created f
 
 # for running on SLURM cluster
 snakemake --profile ${HOME_DIR}/smk_profiles/slurm --directory ${SCRATCH_DIR} duplex_mutations duplex_metadata # to process NanoSeq data
-#snakemake --profile ${HOME_DIR}/smk_profiles/slurm --directory ${SCRATCH_DIR} --config 'sample_table=methyl_table.tsv' align # to process bisulfite-seq data
-#snakemake --profile ${HOME_DIR}/smk_profiles/slurm --directory ${SCRATCH_DIR} --config 'sample_table=rna_table.tsv' align # to process rna-seq data
-#snakemake --profile ${HOME_DIR}/smk_profiles/slurm --directory ${SCRATCH_DIR} --config 'sample_table=chip_table.tsv' individual_bigwigs # to process ATAC-seq and ChIP-seq data
+#snakemake --profile ${HOME_DIR}/smk_profiles/slurm --directory ${SCRATCH_DIR} align --config 'sample_table=methyl_table.tsv' # to process bisulfite-seq data
+#snakemake --profile ${HOME_DIR}/smk_profiles/slurm --directory ${SCRATCH_DIR} align --config 'sample_table=rna_table.tsv' # to process rna-seq data
+#snakemake --profile ${HOME_DIR}/smk_profiles/slurm --directory ${SCRATCH_DIR} individual_bigwigs --config 'sample_table=chip_table.tsv' # to process ATAC-seq and ChIP-seq data
 #snakemake --profile ${HOME_DIR}/smk_profiles/slurm --directory ${SCRATCH_DIR} duplex_mutations duplex_stats # when running on your own data
 
 # for running locally
 #snakemake --profile ${HOME_DIR}/smk_profiles/slurm --directory ${SCRATCH_DIR} --cores 64 --resources mem_mb=131072 duplex_mutations duplex_metadata # to process NanoSeq data
-#snakemake --profile ${HOME_DIR}/smk_profiles/slurm --directory ${SCRATCH_DIR} --cores 64 --resources mem_mb=131072 --config 'sample_table=methyl_table.tsv' align # to process bisulfite-seq data
-#snakemake --profile ${HOME_DIR}/smk_profiles/slurm --directory ${SCRATCH_DIR} --cores 64 --resources mem_mb=131072 --config 'sample_table=rna_table.tsv' align # to process rna-seq data
-#snakemake --profile ${HOME_DIR}/smk_profiles/slurm --directory ${SCRATCH_DIR} --cores 64 --resources mem_mb=131072 --config 'sample_table=chip_table.tsv' individual_bigwigs # to process ATAC-seq and ChIP-seq data
+#snakemake --profile ${HOME_DIR}/smk_profiles/slurm --directory ${SCRATCH_DIR} --cores 64 --resources mem_mb=131072 align --config 'sample_table=methyl_table.tsv' # to process bisulfite-seq data
+#snakemake --profile ${HOME_DIR}/smk_profiles/slurm --directory ${SCRATCH_DIR} --cores 64 --resources mem_mb=131072 align --config 'sample_table=rna_table.tsv' # to process rna-seq data
+#snakemake --profile ${HOME_DIR}/smk_profiles/slurm --directory ${SCRATCH_DIR} --cores 64 --resources mem_mb=131072 individual_bigwigs --config 'sample_table=chip_table.tsv' # to process ATAC-seq and ChIP-seq data
 #snakemake --profile ${HOME_DIR}/smk_profiles/slurm --directory ${SCRATCH_DIR} --cores 64 --resources mem_mb=131072 duplex_mutations duplex_stats # when running on your own data

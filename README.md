@@ -77,7 +77,7 @@ This will produce the following output:
 `{data dir}/logs/`: contains printed output of all commands run
 
 # Processing ATAC-seq, bisulfite-seq, ChIP-seq, or RNA-seq data
-Before running `sub_scripts/snakemake.sh` (step 6), comment out all 'snakemake' commands and uncomment the desired data type(s). Run step 6.
+Before running `sub_scripts/snakemake.sh` (step 6), comment out all 'snakemake' commands and uncomment the desired data type(s). Open `workflow/Snakemake`, uncomment `include: 'peak.smk'`, comment out `include: 'duplex.smk'`. Run step 6.
 
 #### ATAC-seq and ChIP-seq
 The snakemake pipeline outputs BAM files of ChIP-seq reads (in `data/align/`), BED files of ATAC-seq insertion sites (in `data/bed/`, and BigWig tracks (in `data/bigwig/`). To call ATAC-seq and ChIP-seq peaks, run `sub_scripts/macs2.sh` after the pipline.
@@ -89,7 +89,7 @@ The snakemake pipeline outputs allC files of methylation calls (in `data/methyl/
 The snakemake pipeline outputs raw read count tables (in `data/rna/`). To find differentially methylated genes, run `lab_notebook/nrpe1_rna_seq.ipynb` after the pipeline
 
 # Producing figures
-Most of the figures were generated in `lab_notebook/repair_chromatin_figures.ipynb`. Before running this notebook, you'll need to run the snakemake pipelines (including the ATAC/ChIP, bisulfite, and RNA-seq ones). The final outputs of all these pipelines can also be found at this [Zenodo repository](TODO), allowing you to skip running the pipeline. 
+Most of the figures were generated in `lab_notebook/repair_chromatin_figures.ipynb`. Before running this notebook, you'll need to run the snakemake pipelines (including the ATAC/ChIP, bisulfite, and RNA-seq ones) or you can download the final outputs of all these pipelines from [Zenodo repository](TODO) and skip running the pipeline. 
 
 # Custom scripts
 Many of these scripts require numpy, pandas, tqdm, and pysam to be installed. `generate_duplex_blacklists.py` also requires genmap.
@@ -525,3 +525,4 @@ options:
   -@ INT, --threads INT
                         number of threads. Each chromosome can be processed by a separate thread. (default: 1)
 ```
+
